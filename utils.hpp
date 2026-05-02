@@ -29,7 +29,7 @@ void printBoard(int **board) {
 // -1 for user win
 // 0 for draw
 // 1 for ai win
-int checkWin(int board[3][3]) {
+int checkWin(int **board) {
     // horizontal
     int sum;
     for (int y = 0; y < 3; y++) {
@@ -132,7 +132,7 @@ int checkWin(int board[3][3]) {
 
 // 1 shows ai has moved there
 // -1 shows user has moved there
-int minimax(int board[3][3], int player) {
+int minimax(int **board, int player) {
     int win = checkWin(board);
     if (win > -2) {
         return win;
@@ -175,7 +175,7 @@ int minimax(int board[3][3], int player) {
 
 // ai is 1
 // user is -1
-void moveAI(int board[3][3]) {
+void moveAI(int **board) {
     int temp;
     int eval[9];
     int pos[9][2];
@@ -192,7 +192,7 @@ void moveAI(int board[3][3]) {
         for (int x = 0; x < 3; x++) {
             if (board[y][x] == 0) {
                 board[y][x] = 1; // ai tests move
-                temp = minimax(board, 1); // change to -1 later if not working
+                temp = minimax(board, -1); // change to -1 later if not working
                 eval[free1] = temp;
                 pos[free1][0] = y;
                 pos[free1][1] = x;

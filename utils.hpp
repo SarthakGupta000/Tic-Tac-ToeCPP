@@ -29,7 +29,106 @@ void printBoard(int **board) {
 // -1 for user win
 // 0 for draw
 // 1 for ai win
-int checkWin(int board[3][3]);
+int checkWin(int board[3][3]) {
+    // horizontal
+    int sum;
+    for (int y = 0; y < 3; y++) {
+        sum = 0;
+        for (int x = 0; x < 3; x++) {
+            if (board[y][x] == 1) {
+                sum++;
+            }
+        }
+        if (sum == 3) {
+            return 1;
+        }
+    }
+    for (int y = 0; y < 3; y++) {
+        sum = 0;
+        for (int x = 0; x < 3; x++) {
+            if (board[y][x] == -1) {
+                sum++;
+            }
+        }
+        if (sum == 3) {
+            return -1;
+        }
+    }
+    // vertical
+    for (int x = 0; x < 3; x++) {
+        sum = 0;
+        for (int y = 0; y < 3; y++) {
+            if (board[y][x] == 1) {
+                sum++;
+            }
+        }
+        if (sum == 3) {
+            return 1;
+        }
+    }
+    for (int x = 0; x < 3; x++) {
+        sum = 0;
+        for (int y = 0; y < 3; y++) {
+            if (board[y][x] == -1) {
+                sum++;
+            }
+        }
+        if (sum == 3) {
+            return -1;
+        }
+    }
+    // diagnol
+    sum = 0;
+    for (int i = 0; i < 3; i++) {
+        if (board[i][i] == 1) {
+            sum++;
+        }
+    }
+    if (sum == 3) {
+        return 1;
+    }
+    sum = 0;
+    for (int i = 0; i < 3; i++) {
+        if (board[i][i] == -1) {
+            sum++;
+        }
+    }
+    if (sum == 3) {
+        return -1;
+    }
+    sum = 0;
+    for (int i = 0; i < 3; i++) {
+        if (board[i][2 - i] == 1) {
+            sum++;
+        }
+    }
+    if (sum == 3) {
+        return 1;
+    }
+    sum = 0;
+    for (int i = 0; i < 3; i++) {
+        if (board[i][2 - i] == -1) {
+            sum++;
+        }
+    }
+    if (sum == 3) {
+        return -1;
+    }
+    // final
+    int count = 0;
+    for (int y = 0; y < 3; y++) {
+        for (int x = 0; x < 3; x++) {
+            if (board[y][x] == 0) {
+                count++;
+            }
+        }
+    }
+    if (count == 0) {
+        return 0;
+    } else {
+        return -2;
+    }
+}
 
 // 1 shows ai has moved there
 // -1 shows user has moved there
@@ -72,4 +171,43 @@ int minimax(int board[3][3], int player) {
         }
     }
     return arr[temp];
+}
+
+// ai is 1
+// user is -1
+void moveAI(int board[3][3]) {
+    int temp;
+    int eval[9];
+    int pos[9][2];
+    for (int y = 0; y < 9; y++) {
+        for (int x = 0; x < 2; x++) {
+            pos[y][x] = -1;
+        }
+    }
+    for (int i = 0; i < 9; i++) {
+        eval[i] = 1000;
+    }
+    int free1 = 0;
+    for (int y = 0; y < 3; y++) {
+        for (int x = 0; x < 3; x++) {
+            if (board[y][x] == 0) {
+                board[y][x] = 1; // ai tests move
+                temp = minimax(board, 1); // change to -1 later if not working
+                eval[free1] = temp;
+                pos[free1][0] = y;
+                pos[free1][1] = x;
+                free1++;
+                board[y][x] = 0;
+            }
+        }
+    }
+    int g = -1;
+    for (int j = 0; j < free1; j++) {
+        if (g == -1 || eval[j] > eval[g]) {
+            g = j;
+        }
+    }
+    if (g != -1) {
+        board[pos[g][0]][pos[g][1]] = 1;
+    }
 }

@@ -18,7 +18,15 @@ void delBoard(int **board) {
 void printBoard(int **board) {
     for (int y = 0; y < 3; y++) {
         for (int x = 0; x < 3; x++) {
-            std::cout << board[y][x] << " ";
+            if (board[y][x] == 1) {
+                std::cout << "X";
+            }
+            else if (board[y][x] == -1) {
+                std::cout << "O";
+            }
+            else {
+                std::cout << "-";
+            }
         }
         std::cout << std::endl;
     }
